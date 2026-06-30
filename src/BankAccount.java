@@ -9,10 +9,10 @@ public class BankAccount {
         this.AccountBalance = 0.0;
     }
 
-    public void deposit(double amount){
+    public synchronized void deposit(double amount){
         this.AccountBalance += amount;
     }
-    public void withdraw(double amount){
+    public synchronized void withdraw(double amount){
         this.AccountBalance -= amount;
     }
     public int getAccountNumber(){
@@ -23,7 +23,7 @@ public class BankAccount {
         return CustomerName;
     }
 
-    public double getAccountBalance(){
+    public synchronized double getAccountBalance(){
         return AccountBalance;
     }
 

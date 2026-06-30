@@ -8,9 +8,7 @@ public class ATM_AccountOperations implements AccountOperations{
     private Scanner scanner = new Scanner(System.in);
 
     @Override
-    public void createBankAccount() {
-        System.out.print("Enter Customer Name : ");
-        String customerName = scanner.nextLine().trim();
+    public void createBankAccount(String customerName, String accountNumberInput) {
 
         if (customerName.isEmpty()){
             throw new InvalidCustomerNameException("Customer name cannot be empty");
@@ -19,9 +17,6 @@ public class ATM_AccountOperations implements AccountOperations{
         if (!customerName.matches("[a-zA-Z ]+")){ //can contain lowercase, uppercase and spaces only
             throw new InvalidCustomerNameException("Customer name can only contain alphabets and spaces");
         }
-
-        System.out.print("Enter Account Number : ");
-        String accountNumberInput = scanner.nextLine().trim();
 
         if (accountNumberInput.isEmpty()){
             throw new InvalidAccountNumberException("Account number cannot be empty");
@@ -39,13 +34,11 @@ public class ATM_AccountOperations implements AccountOperations{
 
         BankAccount newAccount = new BankAccount(customerName, accountNumber);
         accounts.put(accountNumber, newAccount);
-        System.out.println("\nACCOUNT CREATED SUCCESSFULLY WITH THE FOLLOWING CREDENTIALS : " + "\n"+ newAccount);
+        System.out.println("ACCOUNT CREATED SUCCESSFULLY WITH THE FOLLOWING CREDENTIALS : " + "\n"+ newAccount);
     }
 
     @Override
-    public void deposit(){
-        System.out.print("Enter Account number : ");
-        String accountNumberInput = scanner.nextLine().trim();
+    public BankAccount deposit(String accountNumberInput, String amountInput){
 
         if (!accountNumberInput.matches("\\d+")){
             throw new InvalidAccountNumberException("Account number must only contains digits from 0 to 9");
@@ -60,9 +53,6 @@ public class ATM_AccountOperations implements AccountOperations{
         if(!accounts.containsKey(accountNumber)){
             throw new AccountNotFoundException("Account does not exist");
         }
-
-        System.out.print("Enter the amount to be deposited : ");
-        String amountInput = scanner.nextLine().trim();
 
         if(amountInput.isEmpty()){
             throw new InvalidAmountException("Deposit amount cannot be empty.");
@@ -79,20 +69,12 @@ public class ATM_AccountOperations implements AccountOperations{
         }
 
         BankAccount account = accounts.get(accountNumber);
-        double previousBalance = account.getAccountBalance();
         account.deposit(amount);
-        double updatedBalance = account.getAccountBalance();
-
-        System.out.println(
-        "\nAMOUNT "+amount+" DEPOSITED SUCCESSFULLY to ACCOUNT NUMBER -> "+accountNumber+
-        "\nPrevious Balance -> "+previousBalance+" || Updated Balance -> "+updatedBalance);
+        return account;
     }
 
     @Override
-    public void withdraw() {
-
-    System.out.print("Enter Account Number : ");
-    String accountNumberInput = scanner.nextLine().trim();
+    public BankAccount withdraw(String accountNumberInput, String amountInput) {
 
     if (accountNumberInput.isEmpty()) {
         throw new InvalidAccountNumberException("Account number cannot be empty.");
@@ -107,9 +89,6 @@ public class ATM_AccountOperations implements AccountOperations{
     if (!accounts.containsKey(accountNumber)) {
         throw new AccountNotFoundException("Account does not exist.");
     }
-
-    System.out.print("Enter the amount to be withdrawn : ");
-    String amountInput = scanner.nextLine().trim();
 
     if (amountInput.isEmpty()) {
         throw new InvalidAmountException("Withdrawal amount cannot be empty.");
@@ -135,19 +114,11 @@ public class ATM_AccountOperations implements AccountOperations{
 
     account.withdraw(amount);
 
-    double updatedBalance = account.getAccountBalance();
-
-    System.out.println(
-            "\nAMOUNT " + amount + " WITHDRAWN SUCCESSFULLY FROM ACCOUNT NUMBER -> " + accountNumber +
-            "\nPrevious Balance -> " + previousBalance +
-            " || Updated Balance -> " + updatedBalance);
+    return account;
 }
 
     @Override
-    public void searchBankAccount() {
-
-        System.out.print("Enter Account Number : ");
-        String accountNumberInput = scanner.nextLine().trim();
+    public BankAccount searchBankAccount(String accountNumberInput) {
 
         if (accountNumberInput.isEmpty()) {
             throw new InvalidAccountNumberException("Account number cannot be empty.");
@@ -164,15 +135,11 @@ public class ATM_AccountOperations implements AccountOperations{
         }
 
         BankAccount account = accounts.get(accountNumber);
-
-        System.out.println("\nACCOUNT DETAILS FOUND WITH THE FOLLOWING CREDENTIALS:\n" + account);
+        return account;
     }
 
     @Override
-    public void checkAccountBalance() {
-
-        System.out.print("Enter Account Number : ");
-        String accountNumberInput = scanner.nextLine().trim();
+    public BankAccount checkAccountBalance(String accountNumberInput) {
 
         if (accountNumberInput.isEmpty()) {
             throw new InvalidAccountNumberException("Account number cannot be empty.");
@@ -189,22 +156,15 @@ public class ATM_AccountOperations implements AccountOperations{
         }
 
         BankAccount account = accounts.get(accountNumber);
-
-        double accountBalance = account.getAccountBalance();
-
-        System.out.println("AVAILABLE BALANCE IN ACCOUNT NUMBER " + accountNumber + " is -> " + accountBalance);
+        return account;
     }
 
     @Override
-    public void showAllAccounts(){
+    public HashMap<Integer, BankAccount> showAllAccounts(){
 
         if (accounts.isEmpty()) {
             throw new NoAccountsFoundException("No bank accounts found.");
         }
-
-        for(BankAccount account : accounts.values()) {
-            System.out.println(account);
-            System.out.println("                     ------*------*------*------*------");
-        }
+        return accounts;
     }
 }
